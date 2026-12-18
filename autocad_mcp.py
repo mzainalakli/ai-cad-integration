@@ -88,5 +88,25 @@ def save_document() -> str:
     return "Gambar disimpan"
 
 
+@mcp.tool()
+def run_command(command: str) -> str:
+    """Kirim perintah AutoCAD ke command line (akhiri otomatis dengan Enter).
+
+    Contoh: "_.CIRCLE 0,0 50". Gunakan awalan "_." agar tidak tergantung bahasa.
+    """
+    _doc().SendCommand(command + "\n")
+    return f"Perintah dikirim: {command}"
+
+
+@mcp.tool()
+def run_script(path: str) -> str:
+    """Jalankan file .scr (path lengkap Windows) di gambar aktif."""
+    import os
+    if not os.path.isfile(path):
+        return f"File tidak ditemukan: {path}"
+    _doc().SendCommand(f'_.SCRIPT "{path}"\n')
+    return f"Script dijalankan: {path}"
+
+
 if __name__ == "__main__":
     mcp.run()

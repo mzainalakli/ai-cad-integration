@@ -25,7 +25,7 @@ Lalu minta, misalnya: "gambar persegi 100x50 di AutoCAD".
 ## Tool yang tersedia
 
 `draw_line`, `draw_circle`, `draw_rectangle`, `add_text`, `list_layers`,
-`create_layer`, `get_entities`, `save_document`
+`create_layer`, `get_entities`, `save_document`, `run_command`, `run_script`
 
 ## Catatan
 
